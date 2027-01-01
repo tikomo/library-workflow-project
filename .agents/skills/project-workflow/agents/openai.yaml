@@ -1,0 +1,3 @@
+interface:
+  display_name: "図書館プロジェクトの進行"
+  short_description: "管理IssueとTASKの対象や工程を確認し、必要な作業を案内します"
