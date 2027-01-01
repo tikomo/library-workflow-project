@@ -12,10 +12,11 @@
 
 ## この構成を考えた経緯
 
-「AIとアプリ保守」の記事は、[メンテナンスラボの記事一覧](https://github.com/tikomo/library-app-maintenance-lab/blob/main/articles/00-introduction.md)にまとめています。
+「AIとアプリ保守」の全体は[メンテナンスラボの記事一覧](https://github.com/tikomo/library-app-maintenance-lab/blob/main/articles/00-introduction.md)からたどれます。#5・#6は、この管理用リポジトリに置いています。
 
 - [#4 管理用リポジトリとworktreeの構成を考え直す](https://github.com/tikomo/library-app-maintenance-lab/blob/main/articles/04-management-and-worktrees.md)
-- [#5 クローン後の進め方を考え、AIのスキルを整える](https://github.com/tikomo/library-app-maintenance-lab/blob/main/articles/05-workflow-skills.md)
+- [#5 クローンした後、AIとの進め方を自分たちで考える](articles/05-workflow-skills.md)
+- [#6 こんな進め方、誰かがもう考えているのでは？](articles/06-published-workflow-skills.md)
 
 ## クローン後にまず試すこと
 
