@@ -10,6 +10,13 @@
 
 引き継いだ資料には旧リポジトリや当時の状態を前提とする記述があります。新運用の確定事項とせず、必要な箇所から確認します。
 
+## この構成を考えた経緯
+
+「AIとアプリ保守」の記事は、[メンテナンスラボの記事一覧](https://github.com/tikomo/library-app-maintenance-lab/blob/main/articles/00-introduction.md)にまとめています。
+
+- [#4 管理用リポジトリとworktreeの構成を考え直す](https://github.com/tikomo/library-app-maintenance-lab/blob/main/articles/04-management-and-worktrees.md)
+- [#5 クローン後の進め方を考え、AIのスキルを整える](https://github.com/tikomo/library-app-maintenance-lab/blob/main/articles/05-workflow-skills.md)
+
 ## クローン後にまず試すこと
 
 VS Codeで管理側の `library-workflow-project` フォルダを開き、ここを作業場所にしてCodexの新しいセッションを始めます。アプリのクローンやworktreeは後から必要なときに準備できます。
