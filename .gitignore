@@ -1,0 +1,10 @@
+# 機密情報・ローカル設定
+.env
+.env.*
+!.env.example
+.vscode/
+__pycache__/
+*.pyc
+
+# 新たな実行結果は確認してから共有する
+/docs/verification/captures/*/

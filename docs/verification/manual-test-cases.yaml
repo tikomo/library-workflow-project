@@ -1,0 +1,1473 @@
+version: 1
+title: 図書館アプリ テスト項目書
+source: docs/verification/manual-test-cases.md
+notes: ケース別の詳しい事前状態は操作・手順にも記載。実施結果はexecutionsに記録する。
+screen_groups:
+- category: ログイン画面
+  sheet: 01_ログイン
+  precondition: 専用の試験環境でアプリを開き、ログイン前の画面を表示する。停止ユーザーの準備などは各ケースに従う。
+- category: ログイン後の共通枠
+  sheet: 02_共通枠
+  precondition: 専用の試験環境で、ケースに指定された一般ユーザーまたは管理者でログインする。
+- category: ダッシュボード：自分の貸出・返却
+  sheet: 03_ダッシュボード
+  precondition: 専用の試験環境で一般ユーザーとしてログインし、ダッシュボードを表示する。
+- category: 蔵書検索：一般ユーザー
+  sheet: 04_蔵書検索
+  precondition: 専用の試験環境で一般ユーザーとしてログインし、左メニューから「蔵書検索」を開く。
+- category: 蔵書マスター管理：管理者
+  sheet: 05_蔵書マスター
+  precondition: 専用の試験環境で管理者としてログインし、「蔵書マスター管理」を開く。貸出の準備が必要な場合は一般ユーザーも使用する。
+- category: ユーザー管理：管理者
+  sheet: 06_ユーザー管理
+  precondition: 専用の試験環境で管理者としてログインし、「ユーザー管理」を開く。貸出やログイン確認には一般ユーザーも使用する。
+- category: メッセージ履歴と期限通知
+  sheet: 07_メッセージ・通知
+  precondition: 専用の試験環境で対象ユーザーとしてログインする。期限確認の手動実行はDevelopment環境の管理者画面を使用する。
+- category: 画面横断・環境の候補
+  sheet: 08_画面横断
+  precondition: 専用の試験環境で、各ケースに必要な利用者と接続状態を用意する。
+case_preconditions:
+  L-07: 対象の一般ユーザーを利用停止にしておく。
+  C-05: 対象ユーザーの認証が有効である。
+  C-06: 対象ユーザーに未クリアの通知がない。
+  C-07: 対象ユーザーに未クリアの通知が1件ある。
+  C-08: 対象ユーザーに未クリアの通知が複数ある。
+  C-09: 対象ユーザーに通知がない。
+  C-10: 入力エラーを起こす条件は確認対象の画面ごとに用意する。
+  D-01: userに未返却の貸出がない。
+  D-02: userがB0001を借りている。
+  D-03: userがB0001、user2がB0003を借りている。
+  D-04: userがB0001を借りている。
+  D-05: 貸出一覧で何も選択していない。
+  D-06: userが2冊を借りている。
+  D-07: 返却期限が当日の未返却貸出を用意する。安全な準備方法は未決定。
+  D-08: 返却期限の翌日以降の未返却貸出を用意する。安全な準備方法は未決定。
+  B-07: B0001が貸出可能である。
+  B-08: 一覧で何も選択していない。
+  B-09: userがB0001を借りている。
+  B-10: userがB0001を借りている。
+  B-11: B0001とB0003が貸出可能である。
+  B-12: 管理者が未貸出のB0001を利用停止にしている。
+  M-05: 管理番号B0001が既に登録されている。
+  M-07: 一覧で何も選択していない。
+  M-11: 一覧で何も選択していない。
+  M-13: 既存の管理番号B0002を使える。
+  M-14: 選択する本に貸出履歴がない。
+  M-15: userがB0001を借りて返却している。
+  M-16: B0001に未返却の貸出がある。
+  M-17: B0001が未貸出である。
+  M-18: userがB0001を借りている。
+  M-19: 期限超過と期限内の貸出を用意する。安全な日付の準備方法は未決定。
+  M-21: 同一蔵書への貸出と利用停止が重なる条件を用意する。手順は別途検討。
+  U-05: ログイン名userが既に登録されている。
+  U-07: 一覧で何も選択していない。
+  U-09: user2に未返却の貸出がない。
+  U-10: user2がB0003を借りている。
+  U-11: ログイン中の管理者自身を対象にする。
+  U-12: ログイン中の管理者自身を対象にする。
+  U-13: user2に未返却の貸出がない。
+  N-01: userに通知がない。
+  N-02: 異なる利用者宛ての通知を用意する。準備する利用者の内訳は要確認。
+  N-03: userに未クリア通知がある。
+  N-04: 通知を選択していない。
+  N-05: クリア済みの通知がある。
+  N-06: userが未返却の本を借りている。
+  N-07: userが未返却の本を借りている。
+  N-08: userが未返却の本を借りている。
+  N-09: 対象の本を借りた後、返却済みにしている。
+  N-11: 未クリア通知と別の操作結果を用意する方法・期待結果は要確認。
+  X-01: userが本を借りている。user2と管理者も利用できる。
+  X-02: userが対象の本を借りている。user2も利用できる。
+  X-03: 一般ユーザーと管理者の両方を利用できる。
+  X-04: 確認する表示幅と利用者は要相談。
+  X-05: 専用環境でサーバーへ接続できない状態を用意する。
+  X-06: 一般ユーザーでログインしている。画面以外の確認方法は要検討。
+overlap_notes:
+- cases: L-07 ↔ U-09
+  shared: U-09で停止した同一ユーザーのログイン失敗とエラー表示まで確認・記録できれば、L-07の同じログイン操作は省略可能
+  distinct: U-09の一覧上の停止表示も確認する。別ユーザー・別状態なら流用しない
+- cases: B-07 ↔ D-02
+  shared: B-07で借りた同じ本をダッシュボードで開き、D-02の全表示項目まで確認・記録できれば、貸出と表示の再操作は省略可能
+  distinct: B-07の「本が現れる」確認だけでは、D-02の貸出日・期限・状態の確認には足りない
+- cases: C-01・C-02・C-03 ↔ X-03
+  shared: 一般と管理者それぞれでメニューを比較し、必要な画面切り替えと一般ユーザーの管理メニュー非表示を実際に確認・記録すれば、X-03の同じ操作は省略可能
+  distinct: 各ロールでの画面遷移や、表示・非表示を確認していない場合は残りを実施する
+- cases: C-10 ↔ 各画面の入力エラー
+  shared: 特定の入力エラーで理由の表示とデータが変わらないことを確認・記録できれば、その同じ操作によるC-10の追加実行は省略可能
+  distinct: 入力欄や画面ごとに別の検証処理・条件があるため、各画面の個別エラーケースは自動的に省略しない
+- cases: M-17 ↔ B-12
+  shared: 同じ蔵書を停止する準備は共有可能
+  distinct: 管理者の一覧でB0002が残ることと、一般ユーザーの検索でB0001が見えないことは別の画面・役割であり、両方確認する
+- cases: C-07 ↔ N-03
+  shared: どちらも通知をクリアするが、画面ごとの確認結果を関連づけられる
+  distinct: 共通欄の「クリア」と履歴の「選択した通知をクリア」は入口と処理が異なるため、両方の操作が必要
+- cases: B-09・M-15・M-16・X-01・X-02
+  shared: 貸出から返却までの一連の操作で準備を共有可能
+  distinct: 別ユーザーからの表示、管理者の未返却／返却後の履歴、別ユーザーによる再貸出は異なる役割・状態のため、それぞれ確認する
+cases:
+- id: L-01
+  large_category: ログイン画面
+  middle_category: 画面表示
+  test_item: ログイン画面表示
+  priority: P1
+  target_role: 未ログイン
+  precondition: ログイン前の状態
+  procedure: 未ログインでアプリを開く
+  expected: ログイン名、パスワード、「ログイン」ボタンが表示される
+  executions:
+  - role: 未ログイン
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: L-02
+  large_category: ログイン画面
+  middle_category: ログイン
+  test_item: 一般ユーザーログイン
+  priority: P1
+  target_role: 一般
+  precondition: ログイン前の状態
+  procedure: user と library を入力して「ログイン」
+  expected: ダッシュボードが開き、利用者名と一般ユーザーの表示がある
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: L-03
+  large_category: ログイン画面
+  middle_category: ログイン
+  test_item: 管理者ログイン
+  priority: P1
+  target_role: 管理者
+  precondition: ログイン前の状態
+  procedure: admin と library でログイン
+  expected: ダッシュボードが開き、管理者として表示される
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: L-04
+  large_category: ログイン画面
+  middle_category: ログイン
+  test_item: 存在しないログイン名
+  priority: P2
+  target_role: 未ログイン
+  precondition: ログイン前の状態
+  procedure: 存在しないログイン名と library でログイン
+  expected: エラーが表示され、ログイン画面に留まる
+  executions:
+  - role: 未ログイン
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: L-05
+  large_category: ログイン画面
+  middle_category: ログイン
+  test_item: 誤ったパスワード
+  priority: P2
+  target_role: 未ログイン
+  precondition: ログイン前の状態
+  procedure: user と誤ったパスワードでログイン
+  expected: エラーが表示され、ログイン画面に留まる
+  executions:
+  - role: 未ログイン
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: L-06
+  large_category: ログイン画面
+  middle_category: ログイン
+  test_item: 空欄のログイン
+  priority: P2
+  target_role: 未ログイン
+  precondition: ログイン前の状態
+  procedure: ログイン名またはパスワードを空にしてログイン
+  expected: ログインできず、エラーが表示される
+  executions:
+  - role: 未ログイン
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: L-07
+  large_category: ログイン画面
+  middle_category: ログイン
+  test_item: 停止ユーザーのログイン
+  priority: P2
+  target_role: 管理者＋一般
+  precondition: 一般ユーザーと管理者を切り替えられる状態
+  procedure: 管理者が一般ユーザーを停止した後、そのユーザーでログイン
+  expected: ログインできず、エラーが表示される。U-09と同じ実行で確認できれば省略可能（上記条件）
+  executions:
+  - role: 管理者＋一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: C-01
+  large_category: ログイン後の共通枠
+  middle_category: メニュー
+  test_item: 一般ユーザーのメニュー
+  priority: P1
+  target_role: 一般
+  precondition: 一般ユーザーで操作できる状態
+  procedure: user でログインして左メニューを見る
+  expected: ダッシュボード・蔵書検索・メッセージ履歴があり、ユーザー管理は表示されない
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: C-02
+  large_category: ログイン後の共通枠
+  middle_category: メニュー
+  test_item: 管理者のメニュー
+  priority: P1
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: admin でログインして左メニューを見る
+  expected: ダッシュボード・蔵書マスター管理・ユーザー管理・メッセージ履歴がある
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: C-03
+  large_category: ログイン後の共通枠
+  middle_category: メニュー
+  test_item: メニュー切替
+  priority: P1
+  target_role: 共通
+  precondition: 対象の役割でログインできる状態
+  procedure: 各メニューを順に選び、ダッシュボードに戻る
+  expected: 共通枠を残したまま右側の内容が選択画面に切り替わる
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: C-04
+  large_category: ログイン後の共通枠
+  middle_category: ログアウト・継続
+  test_item: ログアウト
+  priority: P1
+  target_role: 共通
+  precondition: 対象の役割でログインできる状態
+  procedure: ログイン後に「ログアウト」を押す
+  expected: ログイン画面に戻り、ログイン中のメニューは表示されない
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: C-05
+  large_category: ログイン後の共通枠
+  middle_category: ログアウト・継続
+  test_item: 再読み込み
+  priority: P2
+  target_role: 共通
+  precondition: 対象の役割でログインできる状態
+  procedure: ログイン後にブラウザーを再読み込みする
+  expected: 認証が有効な間は利用者を保持し、ログイン後画面が表示される
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: C-06
+  large_category: ログイン後の共通枠
+  middle_category: メッセージ
+  test_item: 通知なし表示
+  priority: P2
+  target_role: 共通
+  precondition: 対象の役割でログインできる状態
+  procedure: 未クリア通知がない利用者でログインする
+  expected: ヘッダー下の欄に「メッセージはありません。」と表示される
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: C-07
+  large_category: ログイン後の共通枠
+  middle_category: メッセージ
+  test_item: 共通欄から通知クリア
+  priority: P2
+  target_role: 共通
+  precondition: 対象の役割でログインできる状態
+  procedure: 通知が1件ある利用者でログインし、共通欄の「クリア」を押す
+  expected: 通知の表示が消え、メッセージ履歴にはクリア日時付きで残る
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: C-08
+  large_category: ログイン後の共通枠
+  middle_category: メッセージ
+  test_item: 複数通知のクリア
+  priority: P2
+  target_role: 共通
+  precondition: 対象の役割でログインできる状態
+  procedure: 未クリア通知が複数ある利用者で、共通欄の「クリア」を1回押す
+  expected: 表示中の最新通知がクリアされ、残る通知を確認できる
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: C-09
+  large_category: ログイン後の共通枠
+  middle_category: メッセージ
+  test_item: 通知なしのクリア
+  priority: P2
+  target_role: 共通
+  precondition: 対象の役割でログインできる状態
+  procedure: 通知がない状態で共通欄の「クリア」を押す
+  expected: エラーにならず、通知なしの表示が保たれる
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: C-10
+  large_category: ログイン後の共通枠
+  middle_category: エラー表示
+  test_item: 入力エラー表示
+  priority: P2
+  target_role: 要確認
+  precondition: 利用者・準備方法はケースの条件を確認
+  procedure: 入力エラーを発生させる
+  expected: 理由が分かるエラーが表示され、意図しないデータ更新がない。個別エラーケースで両方確認済みなら追加実行を省略可能（上記条件）
+  executions:
+  - role: 要確認
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: D-01
+  large_category: ダッシュボード：自分の貸出・返却
+  middle_category: 貸出一覧
+  test_item: 貸出なしの一覧
+  priority: P1
+  target_role: 一般
+  precondition: 一般ユーザーで操作できる状態
+  procedure: user の貸出がない状態でダッシュボードを開く
+  expected: 「自分が借りている本」があり、一覧は0件
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: D-02
+  large_category: ダッシュボード：自分の貸出・返却
+  middle_category: 貸出一覧
+  test_item: 貸出中の本の表示
+  priority: P1
+  target_role: 一般
+  precondition: 一般ユーザーで操作できる状態
+  procedure: user が B0001 を借りてからダッシュボードを開く
+  expected: 該当の本、管理番号、貸出日、返却期限、状態が表示される。B-07と同時に全項目を確認できれば再操作を省略可能（上記条件）
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: D-03
+  large_category: ダッシュボード：自分の貸出・返却
+  middle_category: 貸出一覧
+  test_item: 他ユーザーの貸出非表示
+  priority: P1
+  target_role: 一般（複数人）
+  precondition: 複数の一般ユーザーを使える状態
+  procedure: user が B0001 を借り、user2 が B0003 を借りた後、user の一覧を見る
+  expected: B0001 は表示され、user2 の B0003 は表示されない
+  executions:
+  - role: 一般（複数人）
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: D-04
+  large_category: ダッシュボード：自分の貸出・返却
+  middle_category: 返却
+  test_item: 本の返却
+  priority: P1
+  target_role: 一般
+  precondition: 一般ユーザーで操作できる状態
+  procedure: user が借りた B0001 を選択して「選択した本を返却」
+  expected: 一覧から B0001 が消え、蔵書検索で再び貸出可能になる
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: D-05
+  large_category: ダッシュボード：自分の貸出・返却
+  middle_category: 返却
+  test_item: 未選択で返却
+  priority: P2
+  target_role: 一般
+  precondition: 一般ユーザーで操作できる状態
+  procedure: 貸出一覧で何も選択せず「選択した本を返却」
+  expected: 選択を促すエラーが表示され、貸出状態は変わらない
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: D-06
+  large_category: ダッシュボード：自分の貸出・返却
+  middle_category: 返却
+  test_item: 複数貸出から1冊返却
+  priority: P1
+  target_role: 一般
+  precondition: 一般ユーザーで操作できる状態
+  procedure: user が2冊借り、一方だけ選択して返却
+  expected: 選択した1冊だけ一覧から消え、もう1冊は残る
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: D-07
+  large_category: ダッシュボード：自分の貸出・返却
+  middle_category: 期限表示
+  test_item: 期限当日の状態
+  priority: P2
+  target_role: 一般
+  precondition: 一般ユーザーで操作できる状態
+  procedure: 期限当日の未返却貸出を用意し、一覧を表示
+  expected: 期限当日は期限超過として表示されない（初版の仮実装）
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: D-08
+  large_category: ダッシュボード：自分の貸出・返却
+  middle_category: 期限表示
+  test_item: 期限翌日の状態
+  priority: P2
+  target_role: 一般
+  precondition: 一般ユーザーで操作できる状態
+  procedure: 期限翌日以降の未返却貸出を用意し、一覧を表示
+  expected: 対象の貸出が「期限超過」と表示される（初版の仮実装）
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: B-01
+  large_category: 蔵書検索：一般ユーザー
+  middle_category: 画面表示
+  test_item: 検索画面の表示
+  priority: P1
+  target_role: 一般
+  precondition: 一般ユーザーで操作できる状態
+  procedure: user が「蔵書検索」を開く
+  expected: 検索欄、一覧、管理番号・タイトル・著者・ISBN・貸出者・返却期限・状態と貸出ボタンが表示される
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: B-02
+  large_category: 蔵書検索：一般ユーザー
+  middle_category: 検索
+  test_item: 空欄検索
+  priority: P1
+  target_role: 一般
+  precondition: 一般ユーザーで操作できる状態
+  procedure: 検索欄を空にして「検索」
+  expected: 有効な初期蔵書 B0001・B0002・B0003 が表示される
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: B-03
+  large_category: 蔵書検索：一般ユーザー
+  middle_category: 検索
+  test_item: タイトル検索
+  priority: P1
+  target_role: 一般
+  precondition: 一般ユーザーで操作できる状態
+  procedure: タイトルの一部「図書館」で検索
+  expected: B0001 と B0002 が表示され、タイトルが一致しない B0003 は表示されない
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: B-04
+  large_category: 蔵書検索：一般ユーザー
+  middle_category: 検索
+  test_item: 著者検索
+  priority: P2
+  target_role: 一般
+  precondition: 一般ユーザーで操作できる状態
+  procedure: 著者の一部「サンプル」で検索
+  expected: 初期蔵書3冊が表示される
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: B-05
+  large_category: 蔵書検索：一般ユーザー
+  middle_category: 検索
+  test_item: 管理番号検索
+  priority: P2
+  target_role: 一般
+  precondition: 一般ユーザーで操作できる状態
+  procedure: 管理番号 B0003 で検索
+  expected: B0003 の行が表示される
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: B-06
+  large_category: 蔵書検索：一般ユーザー
+  middle_category: 検索
+  test_item: 検索結果なし
+  priority: P2
+  target_role: 一般
+  precondition: 一般ユーザーで操作できる状態
+  procedure: 存在しない文字列で検索
+  expected: 一覧が0件になり、直前の検索結果が残らない
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: B-07
+  large_category: 蔵書検索：一般ユーザー
+  middle_category: 貸出
+  test_item: 本の貸出
+  priority: P1
+  target_role: 一般
+  precondition: 一般ユーザーで操作できる状態
+  procedure: 貸出可能な B0001 を選択して「選択した本を借りる」
+  expected: 貸出中の表示となり、ダッシュボードの自分の一覧に B0001 が現れる
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: B-08
+  large_category: 蔵書検索：一般ユーザー
+  middle_category: 貸出
+  test_item: 未選択で貸出
+  priority: P2
+  target_role: 一般
+  precondition: 一般ユーザーで操作できる状態
+  procedure: 何も選択せず「選択した本を借りる」
+  expected: 選択を促すエラーが表示され、貸出は追加されない
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: B-09
+  large_category: 蔵書検索：一般ユーザー
+  middle_category: 貸出
+  test_item: 貸出者の表示
+  priority: P1
+  target_role: 一般（複数人）
+  precondition: 複数の一般ユーザーを使える状態
+  procedure: user が B0001 を借りた後、user2 で蔵書検索を開く
+  expected: B0001 に借りている人の表示があり、貸出中と分かる
+  executions:
+  - role: 一般（複数人）
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: B-10
+  large_category: 蔵書検索：一般ユーザー
+  middle_category: 貸出
+  test_item: 貸出中の本を借りる
+  priority: P2
+  target_role: 一般（複数人）
+  precondition: 複数の一般ユーザーを使える状態
+  procedure: user の貸出中の B0001 を user2 が選択して借りる
+  expected: エラーが表示され、user2 の貸出一覧に B0001 は追加されない
+  executions:
+  - role: 一般（複数人）
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: B-11
+  large_category: 蔵書検索：一般ユーザー
+  middle_category: 貸出
+  test_item: 複数冊の貸出
+  priority: P1
+  target_role: 一般
+  precondition: 一般ユーザーで操作できる状態
+  procedure: user が B0001 と B0003 をそれぞれ借りる
+  expected: ダッシュボードに2冊が表示される
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: B-12
+  large_category: 蔵書検索：一般ユーザー
+  middle_category: 利用停止
+  test_item: 停止蔵書の非表示
+  priority: P2
+  target_role: 管理者＋一般
+  precondition: 一般ユーザーと管理者を切り替えられる状態
+  procedure: 管理者が未貸出の B0001 を利用停止し、user が蔵書検索を開く
+  expected: B0001 は検索結果に表示されず、選んで借りられない
+  executions:
+  - role: 管理者＋一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: M-01
+  large_category: 蔵書マスター管理：管理者
+  middle_category: 画面表示
+  test_item: 管理画面の表示
+  priority: P1
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: admin が「蔵書マスター管理」を開く
+  expected: 検索・期限超過のみ・一覧と、登録・編集・蔵書追加・履歴・利用停止が表示される
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: M-02
+  large_category: 蔵書マスター管理：管理者
+  middle_category: 本の登録
+  test_item: 本の登録画面
+  priority: P1
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: 「本を登録」を押す
+  expected: タイトル・著者・ISBN・管理番号と「保存」「閉じる」のダイアログが開く
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: M-03
+  large_category: 蔵書マスター管理：管理者
+  middle_category: 本の登録
+  test_item: 本の登録
+  priority: P1
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: 登録でタイトル 図書館の地図、著者 山田花子、ISBN 9780000000001、管理番号 T1001 を入力して保存
+  expected: ダイアログが閉じ、T1001 と入力内容が一覧に表示される
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: M-04
+  large_category: 蔵書マスター管理：管理者
+  middle_category: 本の登録
+  test_item: 本の必須入力
+  priority: P2
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: 登録でタイトル・著者・管理番号のいずれかを空にして保存
+  expected: エラーが表示され、登録されず、ダイアログは開いたまま
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: M-05
+  large_category: 蔵書マスター管理：管理者
+  middle_category: 本の登録
+  test_item: 管理番号の重複
+  priority: P2
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: 登録で既存の管理番号 B0001 を入力して保存
+  expected: 重複エラーが表示され、新しい本・蔵書は作られない
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: M-06
+  large_category: 蔵書マスター管理：管理者
+  middle_category: 本の登録
+  test_item: 本の登録を閉じる
+  priority: P2
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: 登録ダイアログに値を入力し、保存せず「閉じる」
+  expected: ダイアログが閉じ、入力した本・蔵書は登録されない
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: M-07
+  large_category: 蔵書マスター管理：管理者
+  middle_category: 本の編集
+  test_item: 未選択で本を編集
+  priority: P2
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: 一覧で何も選ばず「本を編集」
+  expected: 選択を促すエラーが表示される
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: M-08
+  large_category: 蔵書マスター管理：管理者
+  middle_category: 本の編集
+  test_item: 本の編集
+  priority: P1
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: B0001 を選択して「本を編集」し、タイトルを 図書館の本 改訂版 に変更して保存
+  expected: 一覧に変更後のタイトルが表示され、同じ本の B0002 にも反映される
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: M-09
+  large_category: 蔵書マスター管理：管理者
+  middle_category: 本の編集
+  test_item: 編集時の管理番号
+  priority: P2
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: 編集ダイアログで管理番号を確認する
+  expected: 管理番号は表示され、変更できない
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: M-10
+  large_category: 蔵書マスター管理：管理者
+  middle_category: 本の編集
+  test_item: ISBNの表編集
+  priority: P2
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: B0001 のISBN欄をダブルクリックし 9780000000002 に変更して編集を確定
+  expected: 一覧再取得後も変更が残り、同じ本の B0002 にも反映される
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: M-11
+  large_category: 蔵書マスター管理：管理者
+  middle_category: 蔵書追加
+  test_item: 未選択で蔵書追加
+  priority: P2
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: 何も選ばず「蔵書を追加」
+  expected: 選択を促すエラーが表示される
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: M-12
+  large_category: 蔵書マスター管理：管理者
+  middle_category: 蔵書追加
+  test_item: 蔵書追加
+  priority: P1
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: B0001 を選択して「蔵書を追加」し、管理番号 T1002 を保存
+  expected: 同じタイトルの新しい蔵書 T1002 が一覧に表示される
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: M-13
+  large_category: 蔵書マスター管理：管理者
+  middle_category: 蔵書追加
+  test_item: 蔵書追加の入力エラー
+  priority: P2
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: 「蔵書を追加」で空欄、または既存の B0002 を指定して保存
+  expected: エラーが表示され、追加されない
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: M-14
+  large_category: 蔵書マスター管理：管理者
+  middle_category: 貸出履歴
+  test_item: 貸出履歴なし
+  priority: P2
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: 貸出履歴を作っていない本を選び「貸出履歴」を開く
+  expected: ダイアログが開き、履歴は0件
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: M-15
+  large_category: 蔵書マスター管理：管理者
+  middle_category: 貸出履歴
+  test_item: 返却後の貸出履歴
+  priority: P1
+  target_role: 一般＋管理者
+  precondition: 一般ユーザーと管理者を切り替えられる状態
+  procedure: user が B0001 を借りて返却した後、管理者が同じ本の「貸出履歴」を開く
+  expected: 管理番号、貸出者、貸出日、返却期限、返却日時を含む履歴が表示される
+  executions:
+  - role: 一般＋管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: M-16
+  large_category: 蔵書マスター管理：管理者
+  middle_category: 貸出履歴
+  test_item: 未返却の貸出履歴
+  priority: P2
+  target_role: 一般＋管理者
+  precondition: 一般ユーザーと管理者を切り替えられる状態
+  procedure: 未返却の B0001 について「貸出履歴」を開く
+  expected: 貸出記録が表示され、返却日時は空欄
+  executions:
+  - role: 一般＋管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: M-17
+  large_category: 蔵書マスター管理：管理者
+  middle_category: 利用停止
+  test_item: 蔵書の利用停止
+  priority: P2
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: 未貸出の B0001 を選択して「利用停止」
+  expected: B0001 が検索結果から消え、同じ本の有効な B0002 は残る
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: M-18
+  large_category: 蔵書マスター管理：管理者
+  middle_category: 利用停止
+  test_item: 貸出中の蔵書を停止
+  priority: P2
+  target_role: 一般＋管理者
+  precondition: 一般ユーザーと管理者を切り替えられる状態
+  procedure: user が借りている B0001 を選択して「利用停止」
+  expected: 貸出中である旨のエラーが表示され、B0001 は有効なまま残る
+  executions:
+  - role: 一般＋管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: M-19
+  large_category: 蔵書マスター管理：管理者
+  middle_category: 検索
+  test_item: 期限超過の絞り込み
+  priority: P2
+  target_role: 一般＋管理者
+  precondition: 一般ユーザーと管理者を切り替えられる状態
+  procedure: 期限超過と期限内の貸出を用意し、「期限超過のみ」を選んで検索
+  expected: 期限超過の蔵書だけが表示される
+  executions:
+  - role: 一般＋管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: M-20
+  large_category: 蔵書マスター管理：管理者
+  middle_category: 検索
+  test_item: 蔵書の検索
+  priority: P2
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: タイトル・著者・管理番号の各条件で検索する
+  expected: 条件に一致する有効な蔵書が表示され、無関係な行は表示されない
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: M-21
+  large_category: 蔵書マスター管理：管理者
+  middle_category: 同時操作
+  test_item: 貸出と利用停止の同時操作
+  priority: P3
+  target_role: 一般＋管理者
+  precondition: 一般ユーザーと管理者を切り替えられる状態
+  procedure: 利用者の貸出と管理者の同一蔵書の利用停止を、前提確認と保存が重なるように実施
+  expected: 停止済みかつ未返却貸出という不整合を起こさないことを期待。現時点で[再現済み・対応未決定](../reviews/04-interrogate-loans.md)
+  executions:
+  - role: 一般＋管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: U-01
+  large_category: ユーザー管理：管理者
+  middle_category: 一覧
+  test_item: ユーザー一覧
+  priority: P1
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: admin が「ユーザー管理」を開く
+  expected: 初期ユーザーのログイン名・表示名・役割・有効状態が一覧に表示される
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: U-02
+  large_category: ユーザー管理：管理者
+  middle_category: 登録
+  test_item: ユーザー登録画面
+  priority: P1
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: 「登録」を押す
+  expected: ログイン名・表示名・役割・有効と、保存・閉じる操作のあるダイアログが開く
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: U-03
+  large_category: ユーザー管理：管理者
+  middle_category: 登録
+  test_item: ユーザーの登録
+  priority: P1
+  target_role: 管理者＋一般
+  precondition: 一般ユーザーと管理者を切り替えられる状態
+  procedure: reader1、田中読者、一般、有効で登録する
+  expected: 一覧に新しい一般ユーザーが表示され、reader1 と共通パスワードでログインできる
+  executions:
+  - role: 管理者＋一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: U-04
+  large_category: ユーザー管理：管理者
+  middle_category: 登録
+  test_item: ユーザーの必須入力
+  priority: P2
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: 登録でログイン名または表示名を空にして保存する
+  expected: エラーが表示され、登録されない
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: U-05
+  large_category: ユーザー管理：管理者
+  middle_category: 登録
+  test_item: ログイン名の重複
+  priority: P2
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: 登録で既存ログイン名 user を指定して保存
+  expected: 重複エラーが表示され、ユーザーが追加されない
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: U-06
+  large_category: ユーザー管理：管理者
+  middle_category: 登録
+  test_item: ユーザー登録を閉じる
+  priority: P2
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: 登録ダイアログに入力し、保存せず「閉じる」
+  expected: ダイアログが閉じ、ユーザーは登録されない
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: U-07
+  large_category: ユーザー管理：管理者
+  middle_category: 編集
+  test_item: 未選択で編集
+  priority: P2
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: 一覧で何も選ばず「編集」
+  expected: 選択を促すエラーが表示される
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: U-08
+  large_category: ユーザー管理：管理者
+  middle_category: 編集
+  test_item: 表示名の変更
+  priority: P1
+  target_role: 管理者＋一般
+  precondition: 一般ユーザーと管理者を切り替えられる状態
+  procedure: user2 の表示名を変更して保存し、再ログインする
+  expected: 一覧と再ログイン後のヘッダーに変更後の表示名が反映される
+  executions:
+  - role: 管理者＋一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: U-09
+  large_category: ユーザー管理：管理者
+  middle_category: 利用停止・権限
+  test_item: ユーザーの利用停止
+  priority: P2
+  target_role: 管理者＋一般
+  precondition: 一般ユーザーと管理者を切り替えられる状態
+  procedure: 貸出のない user2 を選び、有効を外して保存
+  expected: 一覧で停止と表示され、user2 で新たにログインできない
+  executions:
+  - role: 管理者＋一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: U-10
+  large_category: ユーザー管理：管理者
+  middle_category: 利用停止・権限
+  test_item: 貸出中ユーザーを停止
+  priority: P2
+  target_role: 管理者＋一般
+  precondition: 一般ユーザーと管理者を切り替えられる状態
+  procedure: user2 が B0003 を借りている状態で、user2 を停止して保存
+  expected: 貸出中の本がある旨のエラーが表示され、停止されない
+  executions:
+  - role: 管理者＋一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: U-11
+  large_category: ユーザー管理：管理者
+  middle_category: 利用停止・権限
+  test_item: 自分自身の停止
+  priority: P2
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: ログイン中の admin 自身の有効を外して保存
+  expected: エラーが表示され、自分自身は停止されない
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: U-12
+  large_category: ユーザー管理：管理者
+  middle_category: 利用停止・権限
+  test_item: 自分自身の権限変更
+  priority: P2
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: ログイン中の admin 自身の役割を一般に変更して保存
+  expected: エラーが表示され、自分自身の管理者権限は維持される
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: U-13
+  large_category: ユーザー管理：管理者
+  middle_category: 役割変更
+  test_item: ユーザーの役割変更
+  priority: P2
+  target_role: 管理者＋一般
+  precondition: 一般ユーザーと管理者を切り替えられる状態
+  procedure: 貸出のない user2 を管理者に変更して保存し、user2 で再ログイン
+  expected: 管理者向けメニューが表示される
+  executions:
+  - role: 管理者＋一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: N-01
+  large_category: メッセージ履歴と期限通知
+  middle_category: メッセージ履歴
+  test_item: 通知なしの履歴
+  priority: P1
+  target_role: 一般
+  precondition: 一般ユーザーで操作できる状態
+  procedure: 通知がない user で「メッセージ履歴」を開く
+  expected: 履歴の見出しと一覧が表示され、0件
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: N-02
+  large_category: メッセージ履歴と期限通知
+  middle_category: メッセージ履歴
+  test_item: 利用者別の通知
+  priority: P2
+  target_role: 複数利用者（要確認）
+  precondition: 利用者・準備方法はケースの条件を確認
+  procedure: 別々の利用者に通知を作り、user で履歴を開く
+  expected: user 宛ての通知だけが表示される
+  executions:
+  - role: 複数利用者（要確認）
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: N-03
+  large_category: メッセージ履歴と期限通知
+  middle_category: メッセージ履歴
+  test_item: 履歴から通知クリア
+  priority: P2
+  target_role: 一般
+  precondition: 一般ユーザーで操作できる状態
+  procedure: user の未クリア通知を選択し「選択した通知をクリア」
+  expected: 共通欄の表示が更新され、履歴にクリア日時が表示される
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: N-04
+  large_category: メッセージ履歴と期限通知
+  middle_category: メッセージ履歴
+  test_item: 未選択で通知クリア
+  priority: P2
+  target_role: 共通
+  precondition: 対象の役割でログインできる状態
+  procedure: 履歴で何も選択せず「選択した通知をクリア」
+  expected: 選択を促すエラーが表示され、通知は変わらない
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: N-05
+  large_category: メッセージ履歴と期限通知
+  middle_category: メッセージ履歴
+  test_item: クリア済みの再クリア
+  priority: P2
+  target_role: 共通
+  precondition: 対象の役割でログインできる状態
+  procedure: クリア済み通知を選択して再度クリアする
+  expected: エラーにならず、履歴が残る（初版の仮実装）
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: N-06
+  large_category: メッセージ履歴と期限通知
+  middle_category: 期限通知
+  test_item: 期限当日の通知
+  priority: P2
+  target_role: 一般＋管理者
+  precondition: 一般ユーザーと管理者を切り替えられる状態
+  procedure: user が本を借りる。管理者のDevelopment画面で返却期限当日を基準日に期限確認
+  expected: 対象の期限超過通知は作成されない
+  executions:
+  - role: 一般＋管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: N-07
+  large_category: メッセージ履歴と期限通知
+  middle_category: 期限通知
+  test_item: 期限翌日の通知
+  priority: P2
+  target_role: 一般＋管理者
+  precondition: 一般ユーザーと管理者を切り替えられる状態
+  procedure: user が本を借りる。管理者のDevelopment画面で期限翌日を基準日に期限確認し、user でログイン
+  expected: 対象の通知が表示され、メッセージ履歴に残る
+  executions:
+  - role: 一般＋管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: N-08
+  large_category: メッセージ履歴と期限通知
+  middle_category: 期限通知
+  test_item: 通知の重複防止
+  priority: P2
+  target_role: 一般＋管理者
+  precondition: 一般ユーザーと管理者を切り替えられる状態
+  procedure: user が本を借りる。管理者のDevelopment画面で期限翌日を基準に期限確認を2回実行
+  expected: 同じ貸出に対する期限超過通知は1件だけ
+  executions:
+  - role: 一般＋管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: N-09
+  large_category: メッセージ履歴と期限通知
+  middle_category: 期限通知
+  test_item: 返却済み本の通知
+  priority: P2
+  target_role: 一般＋管理者
+  precondition: 一般ユーザーと管理者を切り替えられる状態
+  procedure: 本を借りて返却した後、期限翌日を基準に期限確認
+  expected: 返却済みの貸出には新しい期限超過通知が作られない
+  executions:
+  - role: 一般＋管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: N-10
+  large_category: メッセージ履歴と期限通知
+  middle_category: 期限通知
+  test_item: 基準日の入力形式
+  priority: P2
+  target_role: 管理者
+  precondition: 管理者で操作できる状態
+  procedure: 管理者が基準日に 2026/12/30 のような形式を入力して「期限通知を手動作成」
+  expected: 日付形式のエラーが表示され、期限確認は実行されない
+  executions:
+  - role: 管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: N-11
+  large_category: メッセージ履歴と期限通知
+  middle_category: 表示とクリア
+  test_item: 別メッセージ表示中のクリア
+  priority: P2
+  target_role: 管理者（準備は要確認）
+  precondition: 利用者・準備方法はケースの条件を確認
+  procedure: 未クリア通知を用意し、管理者画面で別の操作結果を表示してから共通欄の「クリア」
+  expected: 画面上の表示と、実際にクリアされる通知が利用者にとって意図どおりか確認する。期待する詳細は未決定
+  executions:
+  - role: 管理者（準備は要確認）
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: X-01
+  large_category: 画面横断・環境の候補
+  middle_category: 貸出・返却
+  test_item: 役割をまたぐ貸出情報
+  priority: P1
+  target_role: 一般＋管理者
+  precondition: 一般ユーザーと管理者を切り替えられる状態
+  procedure: user が本を借り、user2 が蔵書検索を開き、管理者が貸出履歴を開く
+  expected: 借りた本と貸出者が各画面で整合して表示される
+  executions:
+  - role: 一般＋管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: X-02
+  large_category: 画面横断・環境の候補
+  middle_category: 貸出・返却
+  test_item: 返却後の再貸出
+  priority: P1
+  target_role: 一般（複数人）
+  precondition: 複数の一般ユーザーを使える状態
+  procedure: user が本を返却し、user2 がその本を借りる
+  expected: 返却後に別ユーザーが借りられ、現在の貸出者が user2 に変わる
+  executions:
+  - role: 一般（複数人）
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: X-03
+  large_category: 画面横断・環境の候補
+  middle_category: 権限
+  test_item: 役割別メニューの比較
+  priority: P2
+  target_role: 一般＋管理者
+  precondition: 一般ユーザーと管理者を切り替えられる状態
+  procedure: 各画面を切り替え、一般ユーザーと管理者でメニューを比べる
+  expected: ロールごとの表示が維持され、一般にはユーザー管理が現れない。C-01〜C-03で両ロールの確認がすべて済めば再操作を省略可能（上記条件）
+  executions:
+  - role: 一般＋管理者
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: X-04
+  large_category: 画面横断・環境の候補
+  middle_category: 画面幅
+  test_item: 画面幅
+  priority: P2
+  target_role: 要確認
+  precondition: 利用者・準備方法はケースの条件を確認
+  procedure: 異なる幅でダッシュボードとメッセージ履歴を開く
+  expected: 本文や表が著しく狭くならず、主な項目を確認できる。具体的な対応幅は要相談
+  executions:
+  - role: 要確認
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: X-05
+  large_category: 画面横断・環境の候補
+  middle_category: 接続エラー
+  test_item: サーバー接続失敗
+  priority: P3
+  target_role: 要確認
+  precondition: 利用者・準備方法はケースの条件を確認
+  procedure: サーバーに接続できない状態でアプリを開く
+  expected: 接続できない旨と再接続操作が表示される。実施時は専用環境でのみ接続を止める
+  executions:
+  - role: 要確認
+    result: null
+    assignee: null
+    date: null
+    notes: null
+- id: X-06
+  large_category: 画面横断・環境の候補
+  middle_category: アクセス権限
+  test_item: 管理機能への直接アクセス
+  priority: P3
+  target_role: 一般
+  precondition: 一般ユーザーで操作できる状態
+  procedure: 一般ユーザーが管理者用機能へ画面以外の手段で直接アクセスする
+  expected: サーバーが拒否する。これは画面だけでは実施できず、別途API確認として手順を決める
+  executions:
+  - role: 一般
+    result: null
+    assignee: null
+    date: null
+    notes: null

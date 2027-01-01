@@ -1,0 +1,4 @@
+interface:
+  display_name: "基本設計レビュー"
+  short_description: "基本設計書を要件と照合し、処理の流れと状態の管理方法を二案で比較します"
+  default_prompt: "$architect-design-review を使って基本設計書を確認し、新しく見つかったリスクと既に保留中の判断を分けてください。"
